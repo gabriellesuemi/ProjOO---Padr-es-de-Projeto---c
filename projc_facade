@@ -1,0 +1,143 @@
+using System;
+
+namespace HomeTheaterFacade
+{
+    public class TV
+    {
+        public void Ligar() => Console.WriteLine("TV ligada.");
+        public void Desligar() => Console.WriteLine("TV desligada.");
+    }
+
+    public class Projetor
+    {
+        public void Ligar() => Console.WriteLine("Projetor ligado.");
+        public void Desligar() => Console.WriteLine("Projetor desligado.");
+        public void ModoCinema() => Console.WriteLine("Projetor configurado no modo cinema.");
+        public void ModoMusica() => Console.WriteLine("Projetor configurado no modo visual de música.");
+    }
+
+    public class Receiver
+    {
+        public void Ligar() => Console.WriteLine("Receiver ligado.");
+        public void Desligar() => Console.WriteLine("Receiver desligado.");
+        public void AjustarVolume(int volume) => Console.WriteLine($"Volume ajustado para {volume}.");
+        public void SomSurround() => Console.WriteLine("Som surround ativado.");
+        public void SomStereo() => Console.WriteLine("Som estéreo ativado.");
+    }
+
+    public class PlayerMidia
+    {
+        public void Ligar() => Console.WriteLine("Player de mídia ligado.");
+        public void Desligar() => Console.WriteLine("Player de mídia desligado.");
+        public void ReproduzirFilme(string filme) => Console.WriteLine($"Reproduzindo filme: {filme}.");
+        public void ReproduzirMusica(string musica) => Console.WriteLine($"Reproduzindo música: {musica}.");
+        public void Parar() => Console.WriteLine("Reprodução parada.");
+    }
+
+    public class SistemaSom
+    {
+        public void Ligar() => Console.WriteLine("Sistema de som ligado.");
+        public void Desligar() => Console.WriteLine("Sistema de som desligado.");
+    }
+
+    public class LuzAmbiente
+    {
+        public void Ligar() => Console.WriteLine("Luz ambiente ligada.");
+        public void Desligar() => Console.WriteLine("Luz ambiente desligada.");
+        public void Diminuir() => Console.WriteLine("Luz ambiente reduzida.");
+        public void Aumentar() => Console.WriteLine("Luz ambiente aumentada.");
+    }
+
+    // Fachada
+    public class HomeTheaterFacade
+    {
+        private readonly TV tv;
+        private readonly Projetor projetor;
+        private readonly Receiver receiver;
+        private readonly PlayerMidia player;
+        private readonly SistemaSom som;
+        private readonly LuzAmbiente luz;
+
+        public HomeTheaterFacade(
+            TV tv,
+            Projetor projetor,
+            Receiver receiver,
+            PlayerMidia player,
+            SistemaSom som,
+            LuzAmbiente luz)
+        {
+            this.tv = tv;
+            this.projetor = projetor;
+            this.receiver = receiver;
+            this.player = player;
+            this.som = som;
+            this.luz = luz;
+        }
+
+        public void AssistirFilme(string filme)
+        {
+            Console.WriteLine("\nIniciando modo Filme. ");
+            luz.Diminuir();
+            tv.Ligar();
+            projetor.Ligar();
+            projetor.ModoCinema();
+            receiver.Ligar();
+            receiver.SomSurround();
+            receiver.AjustarVolume(20);
+            som.Ligar();
+            player.Ligar();
+            player.ReproduzirFilme(filme);
+        }
+
+        public void OuvirMusica(string musica)
+        {
+            Console.WriteLine("\nIniciando modo Música. ");
+            luz.Ligar();
+            tv.Desligar(); // opcional
+            projetor.Ligar();
+            projetor.ModoMusica();
+            receiver.Ligar();
+            receiver.SomStereo();
+            receiver.AjustarVolume(15);
+            som.Ligar();
+            player.Ligar();
+            player.ReproduzirMusica(musica);
+        }
+
+        public void DesligarTudo()
+        {
+            Console.WriteLine("\nDesligando Home Theater. ");
+            player.Parar();
+            player.Desligar();
+            som.Desligar();
+            receiver.Desligar();
+            projetor.Desligar();
+            tv.Desligar();
+            luz.Aumentar();
+            luz.Desligar();
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            TV tv = new TV();
+            Projetor projetor = new Projetor();
+            Receiver receiver = new Receiver();
+            PlayerMidia player = new PlayerMidia();
+            SistemaSom som = new SistemaSom();
+            LuzAmbiente luz = new LuzAmbiente();
+
+            HomeTheaterFacade fachada = new HomeTheaterFacade(
+                tv, projetor, receiver, player, som, luz
+            );
+
+            fachada.AssistirFilme("Nome do filme");
+            fachada.DesligarTudo();
+
+            fachada.OuvirMusica("Nome da música");
+            fachada.DesligarTudo();
+        }
+    }
+}
